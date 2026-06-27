@@ -1,0 +1,48 @@
+body { font-family: Arial, sans-serif; background: #eef2f3; padding: 20px; text-align: center; }
+
+/* Стили для форм авторизации и регистрации */
+.form-container { background: white; padding: 30px; border-radius: 8px; width: 300px; margin: 50px auto 0 auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+.form-container h2 { margin-top: 0; margin-bottom: 20px; }
+.form-container input { display: block; width: 100%; padding: 10px; margin-bottom: 15px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+.form-container button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.error { color: red; margin-bottom: 15px; font-size: 14px; text-align: center; }
+
+/* Стили для главного окна мессенджера (Чат) */
+.chat-container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,0,0,0.05); }
+#chat { border: 1px solid #ccc; height: 350px; background: white; padding: 10px; overflow-y: scroll; margin-bottom: 10px; border-radius: 6px; text-align: left; }
+.input-area { display: flex; gap: 10px; }
+.input-area input { flex-grow: 1; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+.input-area button { width: 25%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+
+/* Элементы сообщений внутри чата */
+.msg-item { padding: 8px; margin-bottom: 8px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; background: #fafafa; border-radius: 4px; }
+.actions button { background: #eee; border: 1px solid #ccc; cursor: pointer; margin-left: 5px; font-size: 11px; padding: 3px 8px; border-radius: 3px; }
+.reply-btn { color: #28a745; font-weight: bold; }
+.edit-btn { color: #007bff; }
+.delete-btn { color: #dc3545; }
+
+/* Шапка чата с информацией о пользователе */
+.header-area { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 14px; }
+.logout-link { color: #dc3545; text-decoration: none; font-weight: bold; }
+
+/* Новая сетка: Слева пользователи, справа переписка */
+.messenger-layout { display: flex; max-width: 800px; margin: 0 auto; gap: 20px; text-align: left; }
+.sidebar { width: 250px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,0,0,0.05); }
+.user-link { display: block; padding: 10px; margin-bottom: 5px; background: #f8fafc; border-radius: 4px; text-decoration: none; color: #333; font-weight: bold; cursor: pointer; border: 1px solid #e2e8f0; }
+.user-link:hover { background: #e2e8f0; }
+.user-link.active { background: #007bff; color: white; border-color: #007bff; }
+
+/* Стиль для чатов с ОТКЛЮЧЕННЫМИ оповещениями по ТЗ */
+.user-link.muted-chat {
+    background: #c8c8c8 !important; /* Более темный, серый цвет плашки */
+    color: #777 !important;         /* Блеклый текст */
+    border-style: dashed;           /* Пунктирная граница */
+    opacity: 0.8;
+}
+
+/* Добавляем эмодзи колокольчика в конец заглушенного чата через CSS псевдоэлемент */
+.user-link.muted-chat::after {
+    content: " 🔕";
+    float: right;
+    font-size: 12px;
+}
